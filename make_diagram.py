@@ -112,7 +112,7 @@ def gutter_x(c):
 # The request path runs down the middle: browser -> ALB -> ShinyProxy -> the
 # user's session pod -> EFS. Everything about the model is on the left of the
 # session (LiteLLM, then Bedrock), because that hop is the point of the lab:
-# LiteLLM is the only pod with AWS credentials. The AWS services EKS leans on
+# LiteLLM is the only pod that can call Bedrock. The AWS services EKS leans on
 # stack down the right.
 #
 # id: (x, y, colour key, icon, title, subtitle)
@@ -130,7 +130,7 @@ NODES.update({
     "ecs":      (COL[2], ROW[1], "blue", "layers", "EKS Auto Mode",
                  "API server, nodes on demand"),
     "litellm":  (COL[0], ROW[2], "local", "shield", "LiteLLM",
-                 "1 shared pod, the only AWS role"),
+                 "the only pod that calls Bedrock"),
     "sessions": (COL[1], ROW[2], "amber", "terminal", "App Sessions",
                  "OpenClaw, Web Pages, VS Code"),
     "ecr":      (COL[2], ROW[2], "store", "package", "ECR",
@@ -205,7 +205,7 @@ ALT = ("A browser reaches an internet-facing load balancer over HTTPS; it "
        "and app (OpenClaw, Web Pages or VS Code), and proxies HTTP and "
        "WebSocket traffic to it. OpenClaw sessions send model calls to one "
        "shared LiteLLM pod, the only "
-       "pod with an AWS role, which calls Amazon Bedrock. Each session "
+       "pod whose AWS role can call Amazon Bedrock. Each session "
        "resolves the user's uid and gid over LDAP, and mounts EFS for home "
        "folders, saved chats and shared data. Auto Mode launches nodes on "
        "demand and pulls the images from ECR; the LDAP bind password comes "

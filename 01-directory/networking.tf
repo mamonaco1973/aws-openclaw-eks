@@ -15,7 +15,8 @@
 #   - CIDRs and AZ IDs are example values; align with your IP plan and region.
 #   - Utility subnets are intended to be private (egress via NAT only).
 #   - If map_public_ip_on_launch is true on a "private" subnet, instances may
-#     still receive public IPs. Ensure routing and security controls match intent.
+#     still receive public IPs. Check that routing and security controls match
+#     the intent.
 #
 # ==============================================================================
 

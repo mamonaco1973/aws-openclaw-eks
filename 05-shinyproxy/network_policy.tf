@@ -72,8 +72,8 @@ resource "kubernetes_network_policy_v1" "sessions" {
       }
     }
 
-    # LDAP, LiteLLM, Open VSX and package mirrors via NAT; DNS on the node. EFS is
-    # mounted by the node, not the pod, so needs no rule here.
+    # LDAP, LiteLLM, Open VSX and package mirrors via NAT; DNS on the node.
+    # EFS is mounted by the node, not the pod, so needs no rule here.
     egress {
       to {
         ip_block {

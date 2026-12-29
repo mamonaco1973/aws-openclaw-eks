@@ -1,8 +1,9 @@
 # ==============================================================================
 # litellm.tf - the shared model proxy
 # ------------------------------------------------------------------------------
-# The only pod with AWS credentials, and those only call Bedrock. Sessions
-# reach it by name with a key that is worth nothing outside this cluster.
+# The only pod that can call Bedrock, and its AWS role allows nothing else.
+# Sessions reach it by name with a key that is worth nothing outside this
+# cluster.
 # ==============================================================================
 
 locals {
